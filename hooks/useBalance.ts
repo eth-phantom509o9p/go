@@ -5,11 +5,12 @@ type FetchArgs = Parameters<typeof fetch>;
 const fetcher = (...args: FetchArgs) => {
   const nwcClient = useAppStore.getState().nwcClient;
   if (!nwcClient) {
-    return undefined;
+    throw new Error("No NWC client");
   }
   return nwcClient.getBalance();
 };
 
 export function useBalance() {
-  return useSWR("getBalance", fetcher);
+  const nwcClient = useAppStore((store) => store.nwcClient);
+  return useSWR(nwcClient && "getBalance", fetcher);
 }
