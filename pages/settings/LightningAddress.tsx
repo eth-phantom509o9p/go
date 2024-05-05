@@ -7,7 +7,7 @@ import { Text } from "~/components/ui/text";
 import { useAppStore } from "~/lib/state/appStore";
 
 export function LightningAddress() {
-  const [lightningAddress, setlightningAddress] = React.useState(
+  const [lightningAddress, setLightningAddress] = React.useState(
     useAppStore.getState().lightningAddress
   );
   return (
@@ -22,7 +22,7 @@ export function LightningAddress() {
         className="w-full text-center mt-6"
         placeholder="hello@getalby.com"
         value={lightningAddress}
-        onChangeText={setlightningAddress}
+        onChangeText={setLightningAddress}
         aria-labelledbyledBy="lightningAddress"
         // aria-errormessage="inputError"
       />
