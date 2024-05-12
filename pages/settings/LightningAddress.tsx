@@ -1,4 +1,4 @@
-import { Stack, router } from "expo-router";
+import { Stack, router, useFocusEffect } from "expo-router";
 import React from "react";
 import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
 import Toast from "react-native-toast-message";
@@ -8,9 +8,12 @@ import { Text } from "~/components/ui/text";
 import { useAppStore } from "~/lib/state/appStore";
 
 export function LightningAddress() {
-  const [lightningAddress, setLightningAddress] = React.useState(
-    useAppStore.getState().lightningAddress
-  );
+  const selectedWalletId = useAppStore((store) => store.selectedWalletId);
+  const wallets = useAppStore((store) => store.wallets);
+  const [lightningAddress, setLightningAddress] = React.useState("");
+  React.useEffect(() => {
+    setLightningAddress(wallets[selectedWalletId].lightningAddress || "");
+  }, [wallets, selectedWalletId]);
   return (
     <TouchableWithoutFeedback
       onPress={() => {
@@ -29,12 +32,11 @@ export function LightningAddress() {
           placeholder="hello@getalby.com"
           value={lightningAddress}
           onChangeText={setLightningAddress}
-          aria-labelledbyledBy="lightningAddress"
           // aria-errormessage="inputError"
         />
         <Button
           onPress={() => {
-            useAppStore.getState().setLightningAddress(lightningAddress);
+            useAppStore.getState().updateCurrentWallet({ lightningAddress });
             Toast.show({
               type: "success",
               text1: "Lightning address updated",
